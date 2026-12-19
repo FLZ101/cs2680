@@ -1,0 +1,10 @@
+# Python bytecode and local environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Interrupted downloads and common local clutter
+*.download
+.DS_Store
+Thumbs.db

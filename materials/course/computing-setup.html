@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,300;0,400;0,700;1,400;1,700&family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap" rel="stylesheet">
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+
+  <meta name="description" content="Choose and set up the computing environment for each CS2680 assignment: Claude Code, model API access, the course HPC, AWS, and CloudLab">
+  <meta name="author" content="Juncheng Yang">
+
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+
+  <meta property="og:title" content="CS2680 Modern AI Systems &mdash; Computing Setup">
+  <meta property="og:description" content="Choose and set up the computing environment for each CS2680 assignment: Claude Code, model API access, the course HPC, AWS, and CloudLab">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="CS2680 Modern AI Systems">
+  <meta name="twitter:card" content="summary">
+
+  <link href="../css/main.css" rel="stylesheet">
+
+  <title>CS2680 Modern AI Systems &mdash; Computing Setup</title>
+</head>
+
+<body>
+  <div id="site-header"></div>
+  <script src="../header.js"></script>
+
+  <div class="container page">
+    <div class="row">
+      <div class="col-12">
+        <div class="title">CS2680 Modern AI Systems: Agents and System Optimizations</div>
+      </div>
+      <div class="col-12 title2">
+        Computing setup
+      </div>
+
+      <div class="col-12 section" id="computing">
+        <h1>Computing resources you will use</h1>
+        <p class="lead">You will use Claude Code in Assignment 1 (and potentially throughout the course).
+          You will need access to LLM inference APIs in Assignments 2 and 3. You will need access to GPUs for Assignments 4 and 5.
+          AWS provides additional computing resources, and every student registers an account in week one.
+        </p>
+        <div class="tip">
+          <strong>Request the necessary resources in week one</strong>: <a href="claude-code.html">Claude Code</a>, <a href="cluster.html">HPC GPU</a>, and <a href="aws.html">AWS</a> accounts.
+        </div>
+
+        <br>
+        <div class="notes-list notes-grid notes-grid-plain">
+
+          <a class="note-card" id="claude-code" href="claude-code.html"> <div class="note-card-label">Required &middot; Assignment 1</div> <div class="note-card-title">Claude Code</div> <p class="note-card-summary">Start here. Harvard FAS provides a Claude Code license, please submit a request to get access.</p> </a>
+
+          <a class="note-card" id="api" href="api.html"> <div class="note-card-label">Required &middot; Assignments 2 and 3</div> <div class="note-card-title">Model API access</div> <p class="note-card-summary">Access the OpenAI, Anthropic, and Google models, provided by Harvard FAS ATG and routed through the MaDSys hybridInference proxy. We create an account for every enrolled student and post the credentials on Canvas, so there is nothing to register for. Please be frugal with your usage, as the cost can add up quickly.</p> </a>
+
+          <a class="note-card" id="hpc" href="cluster.html"> <div class="note-card-label">Required &middot; Assignments 4 and 5</div> <div class="note-card-title">Harvard ATG course HPC</div> <p class="note-card-summary">Use an interactive Slurm job when a job is too long for your laptop, and use the course GPU partition for Assignments 4 and 5. </p> </a>
+
+          <a class="note-card" id="aws" href="aws.html"> <div class="note-card-label">Register in week one &middot; use optional</div> <div class="note-card-title">AWS</div> <p class="note-card-summary">Registration is required of every student and the form closes after week one. Using the account is optional: run a small deployment on an EC2 instance if you want one, with no GPU needed. Protect the endpoint, set a billing alarm before launch, and stop the instance when you are finished.</p> </a>
+
+          <!-- <a class="note-card" id="cloudlab" href="cloudlab.html"> <div class="note-card-label">Optional (request only when you know what you're doing)</div> <div class="note-card-title">CloudLab</div> <p class="note-card-summary">Choose bare metal when a project must change the kernel, network, or storage stack, or when a measurement cannot tolerate a co-tenant. Otherwise, the HPC is the simpler and faster choice.</p> </a> -->
+
+        </div>
+        <hr>
+      </div>
+
+      <div class="col-12 section" id="which">
+        <h1>Assignment by assignment</h1>
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle">
+            <thead class="table-light">
+              <tr>
+                <th scope="col">Work</th>
+                <th scope="col">Use</th>
+                <th scope="col">Why</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><a href="../to_release.html">Assignment&nbsp;1</a></td>
+                <td>Claude Code + <a href="aws.html">AWS</a></td>
+                <td>Build the web UI with the course agent account, and deploy it on EC2 if you want it reachable. No GPU required.</td>
+              </tr>
+              <tr>
+                <td><a href="../to_release.html">Assignment&nbsp;2</a> and <a href="../to_release.html">Assignment&nbsp;3</a></td>
+                <td>Laptop/HPC + <a href="api.html">Harvard OpenAI/Gemini/Anthropic API</a></td>
+                <td>The model runs behind a commercial API. Any machine is enough; use AWS or <a href="cluster.html#interactive">HPC job</a> when the experiment should run for hours.</td>
+              </tr>
+              <tr>
+                <td><a href="../assignments/assignment4.html">Assignment&nbsp;4</a></td>
+                <td>HPC GPU (RTX PRO 4500 Blackwell)</td>
+                <td>You serve the model yourself, on one RTX PRO 4500 of the
+                  <a href="cluster.html#gpu"><code>gpu-g7-reserved</code> partition</a>.
+                </td>
+              </tr>
+              <tr>
+                <td><a href="../assignments/assignment5.html">Assignment&nbsp;5</a></td>
+                <td>HPC GPU (RTX PRO 4500 Blackwell)</td>
+                <td>As in Assignment&nbsp;4, and you may also change the model.</td>
+              </tr>
+              <tr>
+                <td><a href="../project.html">Final project</a></td>
+                <td>Laptop + <a href="api.html">model API</a>, or <a href="cluster.html">HPC</a>;
+                  <a href="cloudlab.html">CloudLab</a> when necessary</td>
+                <td>Use the API for hosted models and the HPC when you need to serve or train a model. Use CloudLab
+                  only when the research question depends on bare-metal control or isolation.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>If a project needs hardware that none of these environments provides, ask the instructor while the scope can
+          still change. Compute can sometimes be arranged; last-minute capacity cannot be promised.</p>
+        <hr>
+      </div>
+
+
+      <div class="col-12 section" id="everywhere">
+        <h1>Tips</h1>
+        <ul>
+          <li><strong>Keep secrets out of agent sessions.</strong> A transcript can contain files the agent read and
+            output its commands printed, not just your prompts. Follow the
+            <a href="claude-code.html#privacy">scan-before-you-archive checklist</a> every time.
+          </li>
+          <li><strong>Describe your environment and experiment setup.</strong> Report the GPU, driver, serving engine and version, model, and workload. Latency or throughput without that context cannot be reproduced or compared.</li>
+          <li><strong>Release idle resources.</strong> Exit the Slurm job, stop the EC2 instance, and terminate the CloudLab experiment. Shared hardware and paid instances should never sit idle by accident.</li>
+          <li><strong>Escalate access problems early.</strong> An account problem in week one is fixable. The same problem on the due date is still an account problem, not an extension plan.</li>
+        </ul>
+        <hr>
+      </div>
+
+      <div class="col-12 section" id="related">
+        <h1>Related</h1>
+        <ul>
+          <li><a href="../assignments/index.html">Assignments</a>. The five specs these environments serve.</li>
+          <li><a href="../project.html#resources">Final project compute</a>. Choosing among the model API,
+            the HPC, AWS, FASRC, and CloudLab for project work.</li>
+          <li><a href="../policy.html#ai-policy">AI use policy</a>. The agent requirement, disclosure, and the
+            session-file submission rule.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">
+
+      <p><a href="https://madsys.seas.harvard.edu/" target="_blank" rel="noopener">MadSys Research Group</a> &middot; <a href="https://seas.harvard.edu/" target="_blank" rel="noopener">Harvard John A. Paulson School of Engineering and Applied Sciences</a></p>
+      <p class="footer-policies"><a href="https://trademark.harvard.edu/pages/trademark-notice" target="_blank" rel="noopener">Trademark Notice</a> &middot; <a href="https://accessibility.harvard.edu/" target="_blank" rel="noopener">Accessibility</a> &middot; <a href="https://accessibility.huit.harvard.edu/digital-accessibility-policy" target="_blank" rel="noopener">Digital Accessibility</a> &middot; <a href="https://privsec.harvard.edu/harvard-university-privacy-statement" target="_blank" rel="noopener">Privacy Statement</a></p>
+      <p class="footer-copyright">&copy; 2026 Juncheng Yang</p>
+    </div>
+  </footer>
+
+</body>
+
+</html>
